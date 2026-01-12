@@ -33,7 +33,15 @@ class QiSelectorEventLoop(
         return result
 
 
-class QiSelectorEventLoopPolicy(asyncio.unix_events.DefaultEventLoopPolicy):
+# Python 3.14 renamed asyncio.unix_events.DefaultEventLoopPolicy to
+# asyncio.unix_events._DefaultEventLoopPolicy
+try:
+    _DefaultEventLoopPolicy = asyncio.unix_events.DefaultEventLoopPolicy
+except AttributeError:  # Python 3.14+
+    _DefaultEventLoopPolicy = asyncio.unix_events._DefaultEventLoopPolicy
+
+
+class QiSelectorEventLoopPolicy(_DefaultEventLoopPolicy):
     _loop_factory = QiSelectorEventLoop
 
 

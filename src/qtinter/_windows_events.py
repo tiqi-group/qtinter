@@ -226,7 +226,15 @@ class QiProactorEventLoop(
             # ---- END COPIED FROM ProactorEventLoop.run_forever
 
 
-class QiProactorEventLoopPolicy(asyncio.events.BaseDefaultEventLoopPolicy):
+# Python 3.14 renamed asyncio.events.BaseDefaultEventLoopPolicy to
+# asyncio.events._BaseDefaultEventLoopPolicy
+try:
+    _BaseDefaultEventLoopPolicy = asyncio.events.BaseDefaultEventLoopPolicy
+except AttributeError:  # Python 3.14+
+    _BaseDefaultEventLoopPolicy = asyncio.events._BaseDefaultEventLoopPolicy
+
+
+class QiProactorEventLoopPolicy(_BaseDefaultEventLoopPolicy):
     _loop_factory = QiProactorEventLoop
 
 
@@ -237,7 +245,7 @@ class QiSelectorEventLoop(
     pass
 
 
-class QiSelectorEventLoopPolicy(asyncio.events.BaseDefaultEventLoopPolicy):
+class QiSelectorEventLoopPolicy(_BaseDefaultEventLoopPolicy):
     _loop_factory = QiSelectorEventLoop
 
 
